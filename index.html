@@ -1,11 +1,451 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gradus | Gerenciador de Horários Escolares em Células e Modulação Docente</title>
+  <meta name="description" content="Organize o horário escolar de forma visual com sistema de células estilo planilha. Defina a carga horária e cores por professor, faça a modulação de até 5 turmas grátis e exporte para impressão.">
+  <meta name="keywords" content="gerenciador de horários escolares, grade horária escolar, modulação escolar, quadro de horários professores, montar horário de aulas, planilha horário escolar, sistema gradus">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Gradus">
+  <link rel="canonical" href="https://seudominio.com.br/gradus/">
+
+  <!-- Open Graph / Redes Sociais -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Gradus — Montagem de Horários Escolares em Células">
+  <meta property="og:description" content="Monte a modulação da sua escola em células estilo planilha, identifique professores por cores e exporte para impressão. Cadastre-se no Acesso Antecipado com 5 turmas gratuitas.">
+  <meta property="og:url" content="https://seudominio.com.br/gradus/">
+  <meta property="og:site_name" content="Gradus">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gradus | Gerenciador de Horários Escolares">
+  <meta name="twitter:description" content="Grade horária em células, cores por professor e exportação para impressão. Garanta 5 turmas grátis antes da redução para 3 turmas.">
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Estilos personalizados -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Dados Estruturados (SEO Schema.org: SoftwareApplication + FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Gradus",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "pt-BR",
+        "description": "Sistema gerenciador de horários escolares baseado em células estilo planilha para modulação docente, controle de quantidade de aulas por professor, identificação por cores e exportação para impressão.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0.00",
+          "priceCurrency": "BRL",
+          "availability": "https://schema.org/InStock",
+          "description": "Plano Gratuito de Acesso Antecipado com até 5 turmas liberadas."
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Como funciona a montagem de horários no Gradus?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "O Gradus utiliza uma grade interativa em células, semelhante a uma planilha. Você cadastra os professores, define a quantidade de aulas de cada docente, escolhe uma cor identificadora e distribui as aulas diretamente nas células das turmas."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quantas turmas o plano gratuito permite?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Durante o Acesso Antecipado, o plano gratuito libera até 5 turmas sem custo. Em breve, o limite para novos cadastros gratuitos será reduzido para 3 turmas, mas quem criar conta agora mantém o benefício."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Posso imprimir o horário montado para afixar na escola?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim. O Gradus conta com recurso de exportação preparada para impressão, facilitando a entrega do itinerário aos professores e a fixação nos murais das turmas."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
-<body>
-    
+<body class="gradus-bg-texture text-white">
+
+  <!-- Navbar fiel à identidade visual do sistema -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark gradus-navbar sticky-top" aria-label="Navegação principal">
+      <div class="container-fluid px-3 px-lg-4">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#inicio">
+          <i class="bi bi-grid-3x3-gap-fill text-warning"></i>
+          <span>Gradus</span>
+        </a>
+
+        <button class="navbar-toggler border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#navbarGradus" aria-controls="navbarGradus" aria-expanded="false" aria-label="Abrir menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarGradus">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-2">
+            <li class="nav-item">
+              <a class="nav-link active" href="#inicio"><i class="bi bi-house-door me-1"></i>Início</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#como-funciona"><i class="bi bi-list-check me-1"></i>Como Funciona</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#recursos"><i class="bi bi-palette me-1"></i>Recursos</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#plano-gratuito"><i class="bi bi-gift me-1"></i>Plano Gratuito</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#faq"><i class="bi bi-question-circle me-1"></i>Dúvidas</a>
+            </li>
+          </ul>
+
+          <div class="d-flex align-items-center gap-2">
+            <a href="/gradus/index" class="btn gradus-btn-blue fw-semibold px-3">
+              <i class="bi bi-box-arrow-in-right me-1"></i>Login / Criar Conta
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <!-- Hero Section no painel Laranja Queimado -->
+    <section class="py-4 py-md-5">
+      <div class="container">
+        <div class="gradus-orange-panel rounded-3 p-4 p-md-5 shadow-lg">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+              <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill gradus-badge-dark mb-3">
+                <span class="badge bg-warning text-dark">ACESSO ANTECIPADO</span>
+                <small class="fw-semibold">5 turmas grátis por tempo limitado</small>
+              </div>
+
+              <h1 class="display-5 fw-bold mb-3">
+                Monte o horário escolar em células, sem complicação.
+              </h1>
+
+              <p class="lead mb-4 gradus-text-soft">
+                O <strong>Gradus</strong> é um gerenciador de horários escolares criado para coordenadores, diretores e professores brasileiros. Organize a modulação da sua escola em uma grade estilo planilha, defina a quantidade de aulas de cada docente, destaque itinerários com <strong>cores por professor</strong> e exporte tudo pronto para impressão.
+              </p>
+
+              <div class="d-flex flex-column flex-sm-row gap-3 mb-3">
+                <a href="/gradus/index" class="btn gradus-btn-blue btn-lg fw-bold px-4 shadow-sm">
+                  <i class="bi bi-person-plus-fill me-2"></i>Criar Conta Grátis (5 Turmas)
+                </a>
+                <a href="#plano-gratuito" class="btn btn-outline-light btn-lg fw-semibold px-4">
+                  <i class="bi bi-info-circle me-2"></i>Ver Condição do Plano
+                </a>
+              </div>
+
+              <p class="small mb-0 opacity-90">
+                <i class="bi bi-clock-history me-1"></i>
+                <strong>Aviso de Acesso Antecipado:</strong> em breve o plano gratuito passará de <strong>5 para 3 turmas</strong> para novos cadastros. Crie sua conta agora para aproveitar o limite maior.
+              </p>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="gradus-dark-card rounded-3 p-4 border border-light border-opacity-25 shadow">
+                <h2 class="h5 fw-bold mb-3 d-flex align-items-center justify-content-between">
+                  <span>Resumo do Sistema</span>
+                  <span class="badge bg-success">Plano Gratuito</span>
+                </h2>
+                <hr class="gradus-dashed-divider my-3">
+                <ul class="list-unstyled d-grid gap-3 mb-4">
+                  <li class="d-flex align-items-start gap-2">
+                    <i class="bi bi-check-circle-fill text-warning mt-1"></i>
+                    <span><strong>Grade em células tipo planilha:</strong> visual familiar, direto ao ponto e fácil de montar.</span>
+                  </li>
+                  <li class="d-flex align-items-start gap-2">
+                    <i class="bi bi-check-circle-fill text-warning mt-1"></i>
+                    <span><strong>Quantidade de aulas por professor:</strong> controle a carga horária definida para cada docente.</span>
+                  </li>
+                  <li class="d-flex align-items-start gap-2">
+                    <i class="bi bi-check-circle-fill text-warning mt-1"></i>
+                    <span><strong>Cores por professor:</strong> visualize rapidamente o itinerário de cada docente na grade.</span>
+                  </li>
+                  <li class="d-flex align-items-start gap-2">
+                    <i class="bi bi-check-circle-fill text-warning mt-1"></i>
+                    <span><strong>Exportação para impressão:</strong> gere folhas organizadas para professores e murais escolares.</span>
+                  </li>
+                </ul>
+                <a href="/gradus/index" class="btn gradus-btn-blue w-100 fw-semibold">
+                  Acessar / Cadastrar no Gradus <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Como Funciona -->
+    <section id="como-funciona" class="py-4 py-md-5">
+      <div class="container">
+        <div class="text-center mb-5">
+          <span class="text-uppercase small fw-bold text-warning">Simples e direto ao ponto</span>
+          <h2 class="h2 fw-bold mt-1">Como funciona a modulação no Gradus</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <article class="gradus-dark-card h-100 rounded-3 p-4 border border-light border-opacity-10">
+              <div class="gradus-step-number fw-bold mb-3">1</div>
+              <h3 class="h5 fw-bold">Crie sua conta</h3>
+              <p class="small opacity-75 mb-0">
+                Entre no sistema pelo acesso gratuito do Acesso Antecipado e garanta o limite inicial de até 5 turmas.
+              </p>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <article class="gradus-dark-card h-100 rounded-3 p-4 border border-light border-opacity-10">
+              <div class="gradus-step-number fw-bold mb-3">2</div>
+              <h3 class="h5 fw-bold">Configure professores e turmas</h3>
+              <p class="small opacity-75 mb-0">
+                Informe a quantidade de aulas de cada professor, defina cores identificadoras e cadastre suas turmas.
+              </p>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <article class="gradus-dark-card h-100 rounded-3 p-4 border border-light border-opacity-10">
+              <div class="gradus-step-number fw-bold mb-3">3</div>
+              <h3 class="h5 fw-bold">Module nas células</h3>
+              <p class="small opacity-75 mb-0">
+                Clique nas células da grade estilo planilha para selecionar disciplina e professor e atualizar a modulação.
+              </p>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <article class="gradus-dark-card h-100 rounded-3 p-4 border border-light border-opacity-10">
+              <div class="gradus-step-number fw-bold mb-3">4</div>
+              <h3 class="h5 fw-bold">Exporte para impressão</h3>
+              <p class="small opacity-75 mb-0">
+                Com o quadro organizado, exporte para impressão e entregue o horário para a equipe escolar.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recursos Principais -->
+    <section id="recursos" class="py-4 py-md-5">
+      <div class="container">
+        <div class="gradus-orange-panel rounded-3 p-4 p-md-5 shadow-lg">
+          <div class="row mb-4">
+            <div class="col-lg-8">
+              <h2 class="h2 fw-bold">Por que usar o Gradus na gestão escolar?</h2>
+              <p class="mb-0 gradus-text-soft">
+                Ferramentas práticas para organizar a modulação das turmas e acompanhar o itinerário dos professores.
+              </p>
+            </div>
+          </div>
+
+          <hr class="gradus-dashed-divider my-4">
+
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="d-flex gap-3">
+                <div class="fs-2"><i class="bi bi-grid-3x3"></i></div>
+                <div>
+                  <h3 class="h5 fw-bold">Sistema de Células Estilo Planilha</h3>
+                  <p class="small mb-0 gradus-text-soft">
+                    Organização visual clara por dias e aulas, tornando a modulação das turmas mais rápida e legível.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="d-flex gap-3">
+                <div class="fs-2"><i class="bi bi-palette2"></i></div>
+                <div>
+                  <h3 class="h5 fw-bold">Cores por Professor (Itinerário Visual)</h3>
+                  <p class="small mb-0 gradus-text-soft">
+                    Defina cores por professor para identificar facilmente onde cada docente leciona ao longo da semana.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="d-flex gap-3">
+                <div class="fs-2"><i class="bi bi-123"></i></div>
+                <div>
+                  <h3 class="h5 fw-bold">Controle de Quantidade de Aulas</h3>
+                  <p class="small mb-0 gradus-text-soft">
+                    Especifique a quantidade de aulas de cada professor e mantenha o planejamento alinhado à modulação.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="d-flex gap-3">
+                <div class="fs-2"><i class="bi bi-printer"></i></div>
+                <div>
+                  <h3 class="h5 fw-bold">Exportação Pronta para Impressão</h3>
+                  <p class="small mb-0 gradus-text-soft">
+                    Exporte o horário para impressão de forma prática para murais, coordenação e sala dos professores.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção de Oferta / Escassez do Plano Gratuito -->
+    <section id="plano-gratuito" class="py-4 py-md-5">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="gradus-dark-card rounded-3 p-4 p-md-5 border border-warning border-opacity-50 shadow-lg text-center">
+              <span class="badge bg-warning text-dark fw-bold px-3 py-2 mb-3">
+                CONDIÇÃO ESPECIAL DE ACESSO ANTECIPADO
+              </span>
+
+              <h2 class="h2 fw-bold mb-3">Garanta 5 turmas gratuitas antes da redução para 3 turmas</h2>
+
+              <p class="opacity-85 mb-4">
+                O <strong>Gradus</strong> está em fase de Acesso Antecipado e oferece por enquanto o plano gratuito com até <strong>5 turmas</strong>. Em breve, esse limite será reduzido para <strong>3 turmas</strong> para novos cadastros — faça sua conta agora e garanta a condição atual.
+              </p>
+
+              <div class="row g-3 justify-content-center mb-4 text-start">
+                <div class="col-sm-6">
+                  <div class="p-3 rounded-3 border border-success bg-success bg-opacity-10 h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span class="fw-bold text-warning">Cadastrando Hoje</span>
+                      <span class="badge bg-success">Disponível</span>
+                    </div>
+                    <p class="h4 fw-bold mb-1">Até 5 Turmas Grátis</p>
+                    <p class="small opacity-75 mb-0">
+                      Grade em células, cores por professor, controle de aulas e exportação para impressão.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="col-sm-6">
+                  <div class="p-3 rounded-3 border border-secondary bg-dark bg-opacity-50 h-100 opacity-75">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span class="fw-bold">Em Breve</span>
+                      <span class="badge bg-secondary">Próxima etapa</span>
+                    </div>
+                    <p class="h4 fw-bold mb-1">Limite de 3 Turmas</p>
+                    <p class="small opacity-75 mb-0">
+                      Novos cadastros gratuitos terão o limite reduzido para 3 turmas após o encerramento desta fase.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <a href="/gradus/index" class="btn gradus-btn-blue btn-lg fw-bold px-5 py-3 shadow">
+                <i class="bi bi-person-plus-fill me-2"></i>Criar Conta Gratuita Agora
+              </a>
+
+              <p class="small opacity-75 mt-3 mb-0">
+                Acesso Antecipado • Cadastre-se para começar a montar seus horários
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-4 py-md-5">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+            <h2 class="h3 fw-bold text-center mb-4">Perguntas Frequentes</h2>
+
+            <div class="accordion gradus-accordion" id="accordionFaq">
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">
+                    Como posso testar o Gradus?
+                  </button>
+                </h3>
+                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#accordionFaq">
+                  <div class="accordion-body">
+                    Basta clicar em <strong>Criar Conta Grátis</strong> ou <strong>Login</strong> para acessar o sistema em <a href="/gradus/index" class="link-warning">/gradus/index</a> e começar a configurar professores, turmas e horários.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+                    Por que o plano gratuito vai cair de 5 para 3 turmas?
+                  </button>
+                </h3>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#accordionFaq">
+                  <div class="accordion-body">
+                    A oferta de 5 turmas gratuitas é uma condição do Acesso Antecipado para incentivar os primeiros cadastros. Em breve, novos cadastros gratuitos passarão a contar com até 3 turmas.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
+                    O sistema permite imprimir o horário e ver cores por professor?
+                  </button>
+                </h3>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#accordionFaq">
+                  <div class="accordion-body">
+                    Sim. Você pode definir a quantidade de aulas e cores por professor para facilitar a visualização do itinerário e exportar o quadro para impressão.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="gradus-navbar py-4 mt-4 border-top border-secondary border-opacity-25">
+    <div class="container">
+      <div class="row align-items-center gy-3">
+        <div class="col-md-6 text-center text-md-start">
+          <span class="fw-bold"><i class="bi bi-grid-3x3-gap-fill text-warning me-1"></i>Gradus</span>
+          <span class="small text-light opacity-75 ms-2">— Gerenciador de Horários Escolares</span>
+        </div>
+        <div class="col-md-6 text-center text-md-end">
+          <a href="/gradus/index" class="btn btn-sm gradus-btn-blue fw-semibold">
+            Criar Conta / Login
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="script.js"></script>
 </body>
 </html>
